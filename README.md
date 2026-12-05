@@ -1,229 +1,227 @@
-# 🏨 Room Booking System
+# Room Booking System
 
-Bash দিয়ে বানানো একটি ছোট ও সহজ **Room Booking System**, যেটা Terminal-এ চলে।
-Linux, macOS এবং Windows — তিনটাতেই চালানো যায়।
+A small, easy-to-read room booking system written in **Bash**. It runs in the terminal on Linux, macOS and Windows.
 
-> Academic Project — **BUBT** (Bangladesh University of Business & Technology)
-
----
-
-## 📌 এই প্রজেক্টে কী কী করা যায়
-
-| # | কাজ | বিস্তারিত |
-|---|-----|-----------|
-| 1 | **Book room** | রুম, তারিখ, গেস্টের নাম ও ফোন দিলে বুকিং হয়। মোট টাকা নিজে হিসাব হয় (রাত × রেট) |
-| 2 | **Cancel booking** | Booking ID দিলে বুকিং cancel হয় |
-| 3 | **View bookings** | Booked আর Cancelled বুকিংয়ের তথ্য আলাদা করে দেখায় |
-
-**Double booking বন্ধ:** একই রুমে একই সময়ের জন্য দুইবার বুকিং করা যায় না।
+> Academic project - BUBT (Bangladesh University of Business & Technology)
 
 ---
 
-## 📁 ফাইল স্ট্রাকচার
+## Features
+
+| # | Feature | Details |
+|---|---------|---------|
+| 1 | Book a room | Enter room, dates, guest name and phone. The total is calculated automatically (nights x rate). |
+| 2 | Cancel a booking | Cancel any active booking using its booking ID. |
+| 3 | View bookings | Shows booked and cancelled bookings in separate lists. |
+
+Double booking is prevented: the same room cannot be booked twice for overlapping dates.
+
+---
+
+## Project Structure
 
 ```
 Room_Booking_Management/
-├── room_booking.sh     # পুরো প্রোগ্রাম
-├── data/
-│   ├── rooms.txt       # রুমের লিস্ট   (room|type|price)
-│   └── bookings.txt    # প্রথম বুকিং করলে নিজে তৈরি হয়
-├── .gitattributes
-├── .gitignore
-└── README.md
+|-- room_booking.sh     # the whole program
+|-- data/
+|   |-- rooms.txt       # room list (room|type|price)
+|   `-- bookings.txt    # created automatically on the first booking
+|-- .gitattributes
+|-- .gitignore
+`-- README.md
 ```
 
 ---
 
-## ✅ কী কী লাগবে (Requirements)
+## Requirements
 
-| OS | যা লাগবে | ইনস্টল করা আছে কিনা দেখার কমান্ড |
-|----|----------|----------------------------------|
-| **Linux** | `bash` (আগে থেকেই থাকে), `git` / `unzip` | `git --version` |
-| **macOS** | Terminal (আগে থেকেই থাকে), `git` | `git --version` |
-| **Windows** | **Git for Windows** (এর সাথে *Git Bash* আসে) | Start Menu-তে "Git Bash" খুঁজুন |
+| OS | What you need | How to check |
+|----|---------------|--------------|
+| Linux | `bash` (preinstalled), `git` or `unzip` | `git --version` |
+| macOS | Terminal (preinstalled), `git` | `git --version` |
+| Windows | Git for Windows (includes Git Bash) | Search "Git Bash" in the Start Menu |
 
-> ⚠️ **Windows-এ** CMD বা PowerShell দিয়ে `.sh` ফাইল চলে না।
-> **Git Bash** (সবচেয়ে সহজ) অথবা **WSL** ব্যবহার করতে হবে।
-
----
-
-# 🚀 চালানোর নিয়ম (Step by Step)
-
-প্রজেক্ট দুইভাবে নামানো যায়:
-
-- **পদ্ধতি ১:** `git clone` দিয়ে
-- **পদ্ধতি ২:** ZIP ফাইল দিয়ে
-
-আপনার OS অনুযায়ী নিচের অংশ দেখুন।
+**Windows note:** `.sh` files do not run in CMD or PowerShell. Use **Git Bash** (easiest) or **WSL**.
 
 ---
 
-## 🐧 Linux (Ubuntu / Debian / Fedora ...)
+## How to Run
 
-### পদ্ধতি ১: git clone দিয়ে
+You can get the project in two ways:
 
-**Step 1 — Terminal খুলুন:** `Ctrl + Alt + T`
+- **Option 1:** `git clone`
+- **Option 2:** ZIP download
 
-**Step 2 — Git ইনস্টল আছে কিনা দেখুন:**
-```bash
-git --version
-```
-না থাকলে ইনস্টল করুন:
-```bash
-sudo apt update
-sudo apt install git -y          # Ubuntu / Debian
-# sudo dnf install git -y        # Fedora
-```
-
-**Step 3 — প্রজেক্ট clone করুন:**
-```bash
-git clone https://github.com/aycodekori/Room_Booking_Management.git
-```
-
-**Step 4 — প্রজেক্ট ফোল্ডারে ঢুকুন:**
-```bash
-cd Room_Booking_Management
-```
-
-**Step 5 — প্রোগ্রাম চালান:**
-```bash
-bash room_booking.sh
-```
-
-### পদ্ধতি ২: ZIP ফাইল দিয়ে
-
-**Step 1 —** ZIP ফাইলটা ডাউনলোড করুন (ধরি `Downloads` ফোল্ডারে আছে)।
-
-**Step 2 — Terminal খুলুন এবং unzip ইনস্টল আছে কিনা দেখুন:**
-```bash
-sudo apt install unzip -y
-```
-
-**Step 3 — ZIP খুলুন:**
-```bash
-cd ~/Downloads
-unzip Room_Booking_Management.zip
-```
-(অথবা ফাইল ম্যানেজারে ZIP-এ right click → **Extract Here**)
-
-**Step 4 — ফোল্ডারে ঢুকুন:**
-```bash
-cd Room_Booking_Management
-```
-
-**Step 5 — চালান:**
-```bash
-bash room_booking.sh
-```
+Follow the section for your operating system.
 
 ---
 
-## 🍎 macOS
+## Linux (Ubuntu / Debian / Fedora)
 
-### পদ্ধতি ১: git clone দিয়ে
+### Option 1: git clone
 
-**Step 1 — Terminal খুলুন:** `Cmd + Space` চাপুন → `Terminal` লিখে Enter।
+1. Open a terminal (`Ctrl + Alt + T`).
 
-**Step 2 — Git দেখুন:**
-```bash
-git --version
-```
-Git না থাকলে একটা পপআপ আসবে ("Install Command Line Developer Tools") — **Install** চাপুন, ইনস্টল শেষ হলে আবার কমান্ড দিন।
+2. Check that Git is installed:
+   ```bash
+   git --version
+   ```
+   If it is missing, install it:
+   ```bash
+   sudo apt update
+   sudo apt install git -y        # Ubuntu / Debian
+   # sudo dnf install git -y      # Fedora
+   ```
 
-**Step 3 — Clone করুন:**
-```bash
-git clone https://github.com/aycodekori/Room_Booking_Management.git
-```
+3. Clone the repository:
+   ```bash
+   git clone https://github.com/aycodekori/Room_Booking_Management.git
+   ```
 
-**Step 4 — ফোল্ডারে ঢুকুন:**
-```bash
-cd Room_Booking_Management
-```
+4. Go into the project folder:
+   ```bash
+   cd Room_Booking_Management
+   ```
 
-**Step 5 — চালান:**
-```bash
-bash room_booking.sh
-```
+5. Run the program:
+   ```bash
+   bash room_booking.sh
+   ```
 
-### পদ্ধতি ২: ZIP ফাইল দিয়ে
+### Option 2: ZIP file
 
-**Step 1 —** ZIP ফাইল ডাউনলোড করুন (সাধারণত `Downloads`-এ যায়)।
+1. Download the ZIP file (for example into `Downloads`).
 
-**Step 2 —** ZIP ফাইলে **double click** করুন, ফোল্ডার নিজে থেকে খুলে যাবে।
+2. Open a terminal and make sure `unzip` is installed:
+   ```bash
+   sudo apt install unzip -y
+   ```
 
-**Step 3 — Terminal খুলে ফোল্ডারে ঢুকুন:**
-```bash
-cd ~/Downloads/Room_Booking_Management
-```
-> ফোল্ডারের নাম আলাদা হলে (যেমন `Room_Booking_Management-main`) সেই নাম লিখুন।
+3. Extract the ZIP:
+   ```bash
+   cd ~/Downloads
+   unzip Room_Booking_Management.zip
+   ```
+   You can also right-click the ZIP in your file manager and choose **Extract Here**.
 
-**Step 4 — চালান:**
-```bash
-bash room_booking.sh
-```
+4. Go into the project folder:
+   ```bash
+   cd Room_Booking_Management
+   ```
 
----
-
-## 🪟 Windows
-
-> Windows-এ আগে **Git for Windows** ইনস্টল করতে হবে। এতে **Git Bash** নামে একটা Terminal আসে, যেটা দিয়ে `.sh` ফাইল চলে।
-
-### আগে একবার: Git for Windows ইনস্টল
-
-1. https://git-scm.com/download/win এ যান, ডাউনলোড শুরু হবে।
-2. ফাইলটা খুলে সব অপশনে **Next** চাপতে থাকুন (default ঠিক আছে), শেষে **Install**।
-3. শেষ হলে Start Menu-তে **Git Bash** খুঁজলে পাবেন।
-
-### পদ্ধতি ১: git clone দিয়ে
-
-**Step 1 —** যেখানে প্রজেক্ট রাখতে চান সেই ফোল্ডারে (যেমন `Desktop`) গিয়ে খালি জায়গায় **right click → Git Bash Here**।
-
-**Step 2 — Clone করুন:**
-```bash
-git clone https://github.com/aycodekori/Room_Booking_Management.git
-```
-
-**Step 3 — ফোল্ডারে ঢুকুন:**
-```bash
-cd Room_Booking_Management
-```
-
-**Step 4 — চালান:**
-```bash
-bash room_booking.sh
-```
-
-### পদ্ধতি ২: ZIP ফাইল দিয়ে
-
-**Step 1 —** ZIP ফাইল ডাউনলোড করুন।
-
-**Step 2 —** ZIP-এ **right click → Extract All… → Extract** (ZIP-এর ভেতর থেকেই চালাবেন না, আগে Extract করতে হবে)।
-
-**Step 3 —** Extract হওয়া ফোল্ডারে ঢুকুন (যেখানে `room_booking.sh` ফাইলটা দেখা যায়), তারপর ফোল্ডারের ভেতরে খালি জায়গায় **right click → Git Bash Here**।
-
-**Step 4 — চালান:**
-```bash
-bash room_booking.sh
-```
-
-### বিকল্প: WSL (Windows Subsystem for Linux)
-
-WSL ইনস্টল করা থাকলে PowerShell-এ `wsl` লিখে Linux Terminal-এ ঢুকুন, তারপর উপরের **Linux** অংশের মতো একই ধাপ অনুসরণ করুন।
+5. Run the program:
+   ```bash
+   bash room_booking.sh
+   ```
 
 ---
 
-# 🎮 প্রোগ্রাম কীভাবে ব্যবহার করবেন
+## macOS
 
-প্রোগ্রাম চালালে এই মেনু আসবে:
+### Option 1: git clone
+
+1. Open Terminal: press `Cmd + Space`, type `Terminal`, press Enter.
+
+2. Check that Git is installed:
+   ```bash
+   git --version
+   ```
+   If Git is missing, macOS shows a popup ("Install Command Line Developer Tools"). Click **Install**, then run the command again when it finishes.
+
+3. Clone the repository:
+   ```bash
+   git clone https://github.com/aycodekori/Room_Booking_Management.git
+   ```
+
+4. Go into the project folder:
+   ```bash
+   cd Room_Booking_Management
+   ```
+
+5. Run the program:
+   ```bash
+   bash room_booking.sh
+   ```
+
+### Option 2: ZIP file
+
+1. Download the ZIP file (it usually goes to `Downloads`).
+
+2. Double-click the ZIP file. The folder is extracted automatically.
+
+3. Open Terminal and go into the folder:
+   ```bash
+   cd ~/Downloads/Room_Booking_Management
+   ```
+   If the folder name is different (for example `Room_Booking_Management-main`), use that name instead.
+
+4. Run the program:
+   ```bash
+   bash room_booking.sh
+   ```
+
+---
+
+## Windows
+
+Install **Git for Windows** first. It includes **Git Bash**, a terminal that can run `.sh` files.
+
+### One-time setup: install Git for Windows
+
+1. Go to https://git-scm.com/download/win and let the download start.
+2. Open the installer and click **Next** through the options (the defaults are fine), then click **Install**.
+3. When it finishes, you can find **Git Bash** in the Start Menu.
+
+### Option 1: git clone
+
+1. Open the folder where you want the project (for example `Desktop`), right-click an empty area and choose **Git Bash Here**.
+
+2. Clone the repository:
+   ```bash
+   git clone https://github.com/aycodekori/Room_Booking_Management.git
+   ```
+
+3. Go into the project folder:
+   ```bash
+   cd Room_Booking_Management
+   ```
+
+4. Run the program:
+   ```bash
+   bash room_booking.sh
+   ```
+
+### Option 2: ZIP file
+
+1. Download the ZIP file.
+
+2. Right-click the ZIP and choose **Extract All... > Extract**. Do not run the program from inside the ZIP; extract it first.
+
+3. Open the extracted folder (the one that contains `room_booking.sh`), right-click an empty area and choose **Git Bash Here**.
+
+4. Run the program:
+   ```bash
+   bash room_booking.sh
+   ```
+
+### Alternative: WSL (Windows Subsystem for Linux)
+
+If WSL is installed, type `wsl` in PowerShell to open a Linux terminal, then follow the **Linux** steps above.
+
+---
+
+## How to Use
+
+When the program starts, it shows this menu:
 
 ```
 1) Book room   2) Cancel booking   3) View bookings   0) Exit
 Choose:
 ```
 
-### 1️⃣ রুম বুক করা
+### 1. Book a room
 
-`1` লিখে Enter দিন, তারপর একে একে তথ্য দিন:
+Type `1` and press Enter, then answer the prompts:
 
 ```
 Available rooms:
@@ -238,22 +236,22 @@ Phone: 01711000001
 Booked! ID: BK001 | 2 night(s) | Total: 3000 BDT
 ```
 
-- তারিখ অবশ্যই `YYYY-MM-DD` ফরম্যাটে দিতে হবে।
-- Check-out সবসময় Check-in-এর পরে হতে হবে।
-- ওই সময়ে রুম আগে থেকে বুক থাকলে বুকিং হবে না।
+- Dates must use the `YYYY-MM-DD` format.
+- Check-out must be after check-in.
+- If the room is already booked for those dates, the booking is rejected.
 
-### 2️⃣ বুকিং cancel করা
+### 2. Cancel a booking
 
-`2` লিখে Enter দিন, তারপর Booking ID দিন:
+Type `2` and press Enter, then enter the booking ID:
 
 ```
 Booking ID: BK001
 Booking BK001 cancelled.
 ```
 
-### 3️⃣ বুকিং দেখা
+### 3. View bookings
 
-`3` লিখে Enter দিন:
+Type `3` and press Enter:
 
 ```
 --- Booked ---
@@ -262,46 +260,47 @@ BK002 | Room 102 | Sadia (01811000002) | 2026-12-10 to 2026-12-13 | 4500 BDT
 BK001 | Room 101 | Rahim (01711000001) | 2026-12-10 to 2026-12-12 | 3000 BDT
 ```
 
-### 0️⃣ বের হওয়া
+### Exit
 
-`0` লিখে Enter দিন।
+Type `0` and press Enter.
 
 ---
 
-## 🗂️ ডাটা ফরম্যাট
+## Data Format
 
-সব ডাটা সাধারণ টেক্সট ফাইলে থাকে, `|` দিয়ে আলাদা করা:
+All data is stored in plain text files, with fields separated by `|`:
 
 ```
 rooms.txt      room|type|price
 bookings.txt   id|room|guest|phone|checkin|checkout|nights|total|status
 ```
 
-**নতুন রুম যোগ করতে** `data/rooms.txt` ফাইল খুলে একটা নতুন লাইন লিখুন, যেমন:
+**To add a new room**, open `data/rooms.txt` and add a line, for example:
+
 ```
 401|Suite|10000
 ```
 
-**সব বুকিং মুছে নতুন করে শুরু করতে** `data/bookings.txt` ফাইলটা ডিলিট করে দিন।
+**To clear all bookings**, delete `data/bookings.txt`.
 
 ---
 
-## 🛠️ সমস্যা হলে (Troubleshooting)
+## Troubleshooting
 
-| সমস্যা | সমাধান |
-|--------|--------|
-| `git: command not found` | Git ইনস্টল করুন (উপরে Requirements দেখুন) |
-| `No such file or directory` | ঠিক ফোল্ডারে আছেন কিনা দেখুন: `pwd` ও `ls` দিয়ে `room_booking.sh` আছে কিনা চেক করুন |
-| `Permission denied` | `bash room_booking.sh` দিয়ে চালান (শুধু `./room_booking.sh` না) |
-| `bad interpreter` বা `\r` সংক্রান্ত error (Windows থেকে আসা ফাইলে) | চালান: `sed -i 's/\r$//' room_booking.sh` (macOS-এ: `sed -i '' 's/\r$//' room_booking.sh`) |
-| Windows-এ `.sh` চলছে না | CMD/PowerShell না, **Git Bash** ব্যবহার করুন |
-| `Invalid date (use YYYY-MM-DD)` | তারিখ `2026-12-10` এই ফরম্যাটে লিখুন |
+| Problem | Solution |
+|---------|----------|
+| `git: command not found` | Install Git (see Requirements). |
+| `No such file or directory` | Make sure you are in the right folder. Run `pwd` and `ls` and check that `room_booking.sh` is listed. |
+| `Permission denied` | Run it with `bash room_booking.sh` instead of `./room_booking.sh`. |
+| `bad interpreter` or `\r` errors (file came from Windows) | Run `sed -i 's/\r$//' room_booking.sh` (on macOS: `sed -i '' 's/\r$//' room_booking.sh`). |
+| `.sh` file does not run on Windows | Use Git Bash, not CMD or PowerShell. |
+| `Invalid date (use YYYY-MM-DD)` | Enter dates like `2026-12-10`. |
 
 ---
 
-## ⬆️ নিজের GitHub-এ আপলোড করা (ঐচ্ছিক)
+## Upload to Your Own GitHub (Optional)
 
-নিজের GitHub অ্যাকাউন্টে নতুন repository বানিয়ে প্রজেক্ট ফোল্ডারের ভেতর থেকে:
+Create a new repository on GitHub, then run these commands inside the project folder:
 
 ```bash
 git init
@@ -312,11 +311,10 @@ git remote add origin https://github.com/<your-username>/<repo-name>.git
 git push -u origin main
 ```
 
-> `<your-username>` ও `<repo-name>` নিজের তথ্য দিয়ে বদলে নিন।
-> এরপর clone করার সময় উপরের `git clone` লিংকের জায়গায় আপনার নতুন লিংক ব্যবহার করবেন।
+Replace `<your-username>` and `<repo-name>` with your own details. After pushing, use your new repository link in the `git clone` command above.
 
 ---
 
-## 👤 Author
+## Author
 
-**aycodekori** — [@aycodekori](https://github.com/aycodekori)
+**aycodekori** - [@aycodekori](https://github.com/aycodekori)

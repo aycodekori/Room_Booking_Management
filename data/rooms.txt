@@ -1,0 +1,8 @@
+101|Single|1500
+102|Single|1500
+103|Double|2500
+201|Double|2800
+202|Deluxe|4000
+203|Deluxe|4200
+301|Suite|7500
+302|Suite|9000
